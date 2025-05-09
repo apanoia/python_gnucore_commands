@@ -1,0 +1,8 @@
+  File: ./
+  Size: 4         	Blocks: 2          IO Block: 131072 directory
+Device: 0,36	Inode: 1267178     Links: 2
+Access: (0775/drwxrwxr-x)  Uid: ( 1000/ apanoia)   Gid: ( 1000/ apanoia)
+Access: 2025-05-09 17:50:37.190505336 +0200
+Modify: 2025-05-09 17:21:39.068562869 +0200
+Change: 2025-05-09 17:21:39.068562869 +0200
+ Birth: 2025-05-09 17:18:49.956991457 +0200
