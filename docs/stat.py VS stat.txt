@@ -1,0 +1,20 @@
+LANG=en_US stat /srv/photoprism/originals/2024/08/20240820_183833_79243D8E.jpg & ./stat.py /srv
+/photoprism/originals/2024/08/20240820_183833_79243D8E.jpg 
+[1] 1614392
+  File: /srv/photoprism/originals/2024/08/20240820_183833_79243D8E.jpg
+  Size: 3458973         Blocks: 6778       IO Block: 131072 regular file
+Device: 0,61    Inode: 2428        Links: 1
+Access: (0664/-rw-rw-r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2025-03-25 20:31:06.602767553 +0100
+Modify: 2024-10-06 17:22:35.000000000 +0200
+Change: 2024-10-26 14:02:26.123795410 +0200
+ Birth: 2024-10-26 14:02:26.121795415 +0200
+  File: /srv/photoprism/originals/2024/08/20240820_183833_79243D8E.jpg
+  Size: 3458973         Blocks: 6778       IO Block: 131072  regular file
+Device: 0,61    Inode: 2428     Links: 1
+Access: (0664/-rw-rw-r--)  Uid: (    0/ root)   Gid: (    0/ root)
+Access: 2025-03-25 20:31:06.602767553 +0200
+Modify: 2024-10-06 17:22:35.000000000 +0200
+Change: 2024-10-26 14:02:26.123795410 +0200
+ Birth: 2024-10-26 14:02:26.123795410 +0200
+[1]+  Hecho                   LANG=en_US stat /srv/photoprism/originals/2024/08/20240820_183833_79243D8E.jpg
