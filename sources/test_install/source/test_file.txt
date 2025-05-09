@@ -1,0 +1,2 @@
+This is a test file for the install command.
+It contains some sample text content that will be copied to the destination.

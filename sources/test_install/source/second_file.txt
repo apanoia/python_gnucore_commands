@@ -1,0 +1,2 @@
+This is a second test file.
+It contains different content from the first test file.
