@@ -152,7 +152,8 @@ def process_format_directive(directive, st, file_path, is_link=False, dereferenc
         value = str(st.st_blocks)
     elif directive_char == 'B':
         # Size in bytes of each block reported by %b
-        # For most Unix/Linux systems, this is 512 bytes
+        # This is a fixed value (512) by POSIX convention for st_blocks
+        # The %b/%B is independent of the filesystem's actual block size (%o)
         value = "512"
     elif directive_char == 'd':
         # Device number in decimal
@@ -779,37 +780,16 @@ def get_file_info(file_path, format_str=None, terse=False, printf=None, derefere
         # Regular inode numbers (default spacing)
         inode_spacing = "     "
 
-    # Define the user/group name spacing based on string length
-    # Native stat uses very specific spacing rules for username/groupname
-    # Special case for "git" username
-    if username == "git":
-        username_padding = "     "   # 5 spaces
-    elif len(username) <= 3:
-        username_padding = "      "  # 6 spaces
-    elif len(username) == 4:
-        username_padding = "     "   # 5 spaces
-    elif len(username) == 5:
-        username_padding = "    "    # 4 spaces
-    else:
-        username_padding = " "       # 1 space
-
-    # Special case for "git" groupname
-    if groupname == "git":
-        groupname_padding = "     "  # 5 spaces
-    elif len(groupname) <= 3:
-        groupname_padding = "      "  # 6 spaces
-    elif len(groupname) == 4:
-        groupname_padding = "     "   # 5 spaces
-    elif len(groupname) == 5:
-        groupname_padding = "    "    # 4 spaces
-    else:
-        groupname_padding = " "       # 1 space
+    # Format usernames and groupnames in an 8-character width field, right-aligned
+    # Native stat actually uses "%8U" and "%8G" (from the GNU source code)
+    username = username.rjust(8)  # Right-align in 8-char field
+    groupname = groupname.rjust(8)  # Right-align in 8-char field
 
     output = [
         f"  {file_label}: {file_display}",
         f"  {size_label}: {size_str}{size_spaces}\tBlocks: {blocks_str}{blocks_spaces} {io_block_label}: {st.st_blksize}{spacing} {file_type}",
         f"{device_label}: {device_formatted}\tInode: {st.st_ino}{inode_spacing}Links: {st.st_nlink}",
-        f"{access_label}: ({oct(st.st_mode)[-4:]}/{get_file_type_prefix(st.st_mode)}{get_permissions(st.st_mode)})  {uid_label}: ({st.st_uid:>5}/{username_padding}{username})   {gid_label}: ({st.st_gid:>5}/{groupname_padding}{groupname})",
+        f"{access_label}: ({oct(st.st_mode)[-4:]}/{get_file_type_prefix(st.st_mode)}{get_permissions(st.st_mode)})  {uid_label}: ({st.st_uid:>5}/{username})   {gid_label}: ({st.st_gid:>5}/{groupname})",
         f"{access_label}: {atime_formatted}",
         f"{modify_label}: {mtime_formatted}",
         f"{change_label}: {ctime_formatted}"
@@ -824,31 +804,13 @@ def get_file_info(file_path, format_str=None, terse=False, printf=None, derefere
         size_str = str(st.st_size)
         blocks_str = str(st.st_blocks)
 
-        # Exact match for native stat's directory size formatting
-        # For size 10 specifically (most common directory size)
-        if st.st_size == 10:
-            output[1] = f"  Size: {st.st_size}        \tBlocks: {st.st_blocks}         IO Block: {st.st_blksize}   directory"
-        # For other small directories
-        elif st.st_size < 10:
-            output[1] = f"  Size: {st.st_size}        \tBlocks: {st.st_blocks}         IO Block: {st.st_blksize}   directory"
-        # For medium directories (10-99)
-        elif st.st_size < 100:
-            output[1] = f"  Size: {st.st_size}        \tBlocks: {st.st_blocks}         IO Block: {st.st_blksize}   directory"
-        # For larger directories
-        else:
-            output[1] = f"  Size: {st.st_size}       \tBlocks: {st.st_blocks}         IO Block: {st.st_blksize}   directory"
+        # Format exactly like native stat according to source code
+        # Format: "Size: %-10s\tBlocks: %-10b IO Block: %-6o %F\n"
+        output[1] = f"  Size: {st.st_size:<10}\tBlocks: {st.st_blocks:<10} IO Block: {st.st_blksize:<6} directory"
     elif stat_module.S_ISREG(st.st_mode):
-        # Regular file format based only on size value
-        size_str = str(st.st_size)
-        if len(size_str) <= 3:
-            # Very small files (0-999 bytes)
-            output[1] = f"  Size: {st.st_size}       \tBlocks: {st.st_blocks}         IO Block: {st.st_blksize}    regular file"
-        elif len(size_str) <= 4:
-            # Small files (1000-9999 bytes)
-            output[1] = f"  Size: {st.st_size}      \tBlocks: {st.st_blocks}         IO Block: {st.st_blksize}    regular file"
-        else:
-            # Larger files (10000+ bytes)
-            output[1] = f"  Size: {st.st_size}     \tBlocks: {st.st_blocks}         IO Block: {st.st_blksize}  regular file"
+        # Format exactly like native stat according to source code
+        # Format: "Size: %-10s\tBlocks: %-10b IO Block: %-6o %F\n"
+        output[1] = f"  Size: {st.st_size:<10}\tBlocks: {st.st_blocks:<10} IO Block: {st.st_blksize:<6} regular file"
 
     # Birth time logic with platform-specific handling
     try:
