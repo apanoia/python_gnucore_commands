@@ -16,16 +16,22 @@
         }
     
             :root {
-                --animation-duration: 1000ms;
+                --animation-duration: 1272ms;
             }
 
             @keyframes roll {
                 0.000%{transform:translateY(0px)}
-100.000%{transform:translateY(0px)}
+0.314%{transform:translateY(-442px)}
+6.053%{transform:translateY(-884px)}
+11.557%{transform:translateY(-1326px)}
+16.903%{transform:translateY(-1768px)}
+20.912%{transform:translateY(-2210px)}
+21.384%{transform:translateY(-2652px)}
+100.000%{transform:translateY(-2652px)}
             }
 
             #screen_view {
-                animation-duration: 1000ms;
+                animation-duration: 1272ms;
                 animation-iteration-count:infinite;
                 animation-name:roll;
                 animation-timing-function: steps(1,end);
@@ -57,5 +63,5 @@
         </style>
     </defs>
     <svg id="screen" width="640" height="408" viewBox="0 0 640 408" preserveAspectRatio="xMidYMin slice">
-    <rect class="background" height="100%" width="100%" x="0" y="0"/><defs><g id="g1"><text x="0" textLength="8" class="background"> </text></g></defs><g id="screen_view"><g><rect x="0" y="0" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="0"/></g></g></svg>
+    <rect class="background" height="100%" width="100%" x="0" y="0"/><defs><g id="g1"><text x="0" textLength="8" class="background"> </text></g><g id="g2"><text x="0" textLength="376" class="foreground">Demonstrating Python GNU install implementation</text></g><g id="g3"><text x="0" textLength="240" class="foreground">1. Copy file with permissions:</text></g><g id="g4"><text x="0" textLength="56" class="foreground">total 1</text></g><g id="g5"><text x="0" textLength="480" class="foreground">-rw-r--r-- 1 apanoia apanoia 14 sep 20 23:31 copied_file.txt</text></g><g id="g6"><text x="0" textLength="176" class="foreground">2. Install executable:</text></g><g id="g7"><text x="0" textLength="56" class="foreground">total 2</text></g><g id="g8"><text x="0" textLength="472" class="foreground">-rwxr-xr-x 1 apanoia apanoia 32 sep 20 23:31 demo_script.sh</text></g><g id="g9"><text x="0" textLength="296" class="foreground">3. Create directory with permissions:</text></g><g id="g10"><text x="0" textLength="568" class="foreground">drwxr-xr-x 2 apanoia apanoia 2 sep 20 23:31 demo_install_target/new_dir</text></g><g id="g11"><text x="0" textLength="160" class="foreground">4. Copy with backup:</text></g><g id="g12"><text x="0" textLength="552" class="foreground">install: target 'demo_install_target/existing.txt' is not a directory</text></g><g id="g13"><text x="0" textLength="120" class="foreground">Demo complete\!</text></g></defs><g id="screen_view"><g><rect x="0" y="0" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="0"/></g><g><use xlink:href="#g2" y="442"/><use xlink:href="#g3" y="476"/><rect x="0" y="493" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="493"/></g><g><use xlink:href="#g2" y="884"/><use xlink:href="#g3" y="918"/><use xlink:href="#g4" y="935"/><use xlink:href="#g5" y="952"/><use xlink:href="#g6" y="986"/><rect x="0" y="1003" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="1003"/></g><g><use xlink:href="#g2" y="1326"/><use xlink:href="#g3" y="1360"/><use xlink:href="#g4" y="1377"/><use xlink:href="#g5" y="1394"/><use xlink:href="#g6" y="1428"/><use xlink:href="#g7" y="1445"/><use xlink:href="#g5" y="1462"/><use xlink:href="#g8" y="1479"/><use xlink:href="#g9" y="1513"/><rect x="0" y="1530" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="1530"/></g><g><use xlink:href="#g2" y="1768"/><use xlink:href="#g3" y="1802"/><use xlink:href="#g4" y="1819"/><use xlink:href="#g5" y="1836"/><use xlink:href="#g6" y="1870"/><use xlink:href="#g7" y="1887"/><use xlink:href="#g5" y="1904"/><use xlink:href="#g8" y="1921"/><use xlink:href="#g9" y="1955"/><use xlink:href="#g10" y="1972"/><use xlink:href="#g11" y="2006"/><rect x="0" y="2023" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="2023"/></g><g><use xlink:href="#g2" y="2210"/><use xlink:href="#g3" y="2244"/><use xlink:href="#g4" y="2261"/><use xlink:href="#g5" y="2278"/><use xlink:href="#g6" y="2312"/><use xlink:href="#g7" y="2329"/><use xlink:href="#g5" y="2346"/><use xlink:href="#g8" y="2363"/><use xlink:href="#g9" y="2397"/><use xlink:href="#g10" y="2414"/><use xlink:href="#g11" y="2448"/><use xlink:href="#g12" y="2465"/><rect x="0" y="2482" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="2482"/></g><g><use xlink:href="#g2" y="2652"/><use xlink:href="#g3" y="2686"/><use xlink:href="#g4" y="2703"/><use xlink:href="#g5" y="2720"/><use xlink:href="#g6" y="2754"/><use xlink:href="#g7" y="2771"/><use xlink:href="#g5" y="2788"/><use xlink:href="#g8" y="2805"/><use xlink:href="#g9" y="2839"/><use xlink:href="#g10" y="2856"/><use xlink:href="#g11" y="2890"/><use xlink:href="#g12" y="2907"/><use xlink:href="#g13" y="2941"/><rect x="0" y="2958" width="8" height="17" class="foreground"/><use xlink:href="#g1" y="2958"/></g></g></svg>
 </svg>
